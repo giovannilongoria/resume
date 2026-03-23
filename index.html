@@ -26,46 +26,6 @@
     min-height: 100vh;
   }
 
-  .toolbar {
-    width: 860px;
-    max-width: 100%;
-    background: white;
-    border-radius: 8px;
-    padding: 10px 16px;
-    margin-bottom: 14px;
-    display: flex;
-    align-items: center;
-    gap: 12px;
-    box-shadow: 0 2px 8px rgba(0,0,0,0.08);
-    font-size: 13px;
-    color: #555;
-  }
-
-  .toolbar-tip {
-    display: flex;
-    align-items: center;
-    gap: 6px;
-    color: #777;
-  }
-
-  .toolbar-tip svg { flex-shrink: 0; }
-
-  .print-btn {
-    margin-left: auto;
-    background: var(--blue);
-    color: white;
-    border: none;
-    border-radius: 5px;
-    padding: 6px 14px;
-    font-size: 13px;
-    font-family: inherit;
-    cursor: pointer;
-    font-weight: 500;
-    letter-spacing: 0.02em;
-  }
-
-  .print-btn:hover { background: #2d6a8a; }
-
   /* Resume page */
   .resume {
     width: 860px;
@@ -255,62 +215,31 @@
     top: 1px;
   }
 
-  /* Contenteditable styling */
-  [contenteditable] {
-    outline: none;
-    border-radius: 2px;
-    transition: background 0.15s;
-  }
-
-  [contenteditable]:hover {
-    background: rgba(54, 125, 162, 0.05);
-  }
-
-  [contenteditable]:focus {
-    background: rgba(54, 125, 162, 0.08);
-    box-shadow: 0 0 0 1px rgba(54, 125, 162, 0.3);
-  }
-
   /* Print styles */
   @media print {
     body { background: white; padding: 0; }
-    .toolbar { display: none; }
     .resume {
       box-shadow: none;
       border-radius: 0;
       width: 100%;
     }
-    [contenteditable]:hover,
-    [contenteditable]:focus {
-      background: transparent;
-      box-shadow: none;
-    }
     @page { margin: 0.5in; size: letter; }
-    /* Suppress browser-generated headers/footers */
     html { -webkit-print-color-adjust: exact; print-color-adjust: exact; }
   }
 </style>
 </head>
 <body>
 
-<div class="toolbar">
-  <svg width="16" height="16" viewBox="0 0 16 16" fill="none">
-    <path d="M8 1a7 7 0 100 14A7 7 0 008 1zm0 1a6 6 0 110 12A6 6 0 018 2zm-.5 3v4.25l3.25 1.95.5-.83-2.75-1.65V5h-1z" fill="#367DA2"/>
-  </svg>
-  <span class="toolbar-tip">Click any text to edit directly. Changes are live.</span>
-  <button class="print-btn" onclick="window.print()">⬇ Save / Print</button>
-</div>
-
 <div class="resume">
 
   <!-- HEADER -->
   <div class="header">
     <div class="header-left">
-      <div class="name" contenteditable="true">GIOVANNI LONGORIA</div>
-      <div class="location" contenteditable="true">Dallas, TX</div>
+      <div class="name">GIOVANNI LONGORIA</div>
+      <div class="location">Dallas, TX</div>
     </div>
     <div class="header-right">
-      <div contenteditable="true">214.907.0900</div>
+      <div>214.907.0900</div>
       <div id="email-container"></div>
       <script>
         (function(){
@@ -324,7 +253,7 @@
           document.getElementById('email-container').appendChild(a);
         })();
       </script>
-      <div><a href="https://linkedin.com/in/giovannilongoria" contenteditable="true">linkedin.com/in/giovannilongoria</a></div>
+      <div><a href="https://linkedin.com/in/giovannilongoria">linkedin.com/in/giovannilongoria</a></div>
     </div>
   </div>
 
@@ -336,39 +265,39 @@
 
       <div class="sidebar-section">
         <div class="sidebar-heading">Education</div>
-        <div class="sidebar-text" contenteditable="true">University of Texas at<br>San Antonio | BBA Marketing</div>
+        <div class="sidebar-text">University of Texas at<br>San Antonio | BBA Marketing</div>
       </div>
 
       <div class="sidebar-section">
         <div class="sidebar-heading">Languages</div>
         <ul class="sidebar-list">
-          <li contenteditable="true">Spanish – Fluent</li>
-          <li contenteditable="true">Italian – Conversational</li>
+          <li>Spanish – Fluent</li>
+          <li>Italian – Conversational</li>
         </ul>
       </div>
 
       <div class="sidebar-section">
         <div class="sidebar-heading">Core Competencies</div>
         <ul class="sidebar-list">
-          <li contenteditable="true">Strategic Account Management</li>
-          <li contenteditable="true">Executive Engagement</li>
-          <li contenteditable="true">Net-New Pipeline Development</li>
-          <li contenteditable="true">Account Expansion &amp; Retention</li>
-          <li contenteditable="true">SaaS &amp; Subscription Revenue</li>
-          <li contenteditable="true">Pipeline Management &amp; Salesforce Forecasting</li>
-          <li contenteditable="true">Complex Stakeholder Sales Cycles</li>
-          <li contenteditable="true">Cross-Functional GTM Collaboration</li>
-          <li contenteditable="true">CMEG / Media &amp; Entertainment Accounts</li>
+          <li>Strategic Account Management</li>
+          <li>Executive Engagement</li>
+          <li>Net-New Pipeline Development</li>
+          <li>Account Expansion &amp; Retention</li>
+          <li>SaaS &amp; Subscription Revenue</li>
+          <li>Pipeline Management &amp; Salesforce Forecasting</li>
+          <li>Complex Stakeholder Sales Cycles</li>
+          <li>Cross-Functional GTM Collaboration</li>
+          <li>CMEG / Media &amp; Entertainment Accounts</li>
         </ul>
       </div>
 
       <div class="sidebar-section">
         <div class="sidebar-heading">Recognitions &amp; Awards</div>
         <ul class="sidebar-list">
-          <li contenteditable="true">SMPS</li>
-          <li contenteditable="true">ALPFA</li>
-          <li contenteditable="true">AMA</li>
-          <li contenteditable="true">President's Club 2021, 2022</li>
+          <li>SMPS</li>
+          <li>ALPFA</li>
+          <li>AMA</li>
+          <li>President's Club 2021, 2022</li>
         </ul>
       </div>
 
@@ -383,40 +312,40 @@
         <!-- HPE -->
         <div class="company-block">
           <div class="job-header" style="margin-bottom:6px;">
-            <span class="job-company" contenteditable="true">Hewlett Packard Enterprise | Frisco, TX</span>
-            <span class="job-dates" contenteditable="true">Jul 2018 – Nov 2025</span>
+            <span class="job-company">Hewlett Packard Enterprise | Frisco, TX</span>
+            <span class="job-dates">Jul 2018 – Nov 2025</span>
           </div>
           <div class="job" style="margin-bottom:10px;">
             <div class="job-header" style="margin-bottom:4px;">
-              <span class="job-title" style="margin-bottom:0;" contenteditable="true">Account Executive II | Team Lead</span>
-              <span class="job-dates" contenteditable="true">Nov 2021 – Nov 2025</span>
+              <span class="job-title" style="margin-bottom:0;">Account Executive II | Team Lead</span>
+              <span class="job-dates">Nov 2021 – Nov 2025</span>
             </div>
             <ul class="job-bullets">
-              <li contenteditable="true">Closed $700M+ in total contract value over 7 years at HPE, averaging 106% quota attainment across a Fortune 500 portfolio that included Disney, FOX, Sony, Qualcomm, Intel, AMD, McKesson and Roche Genentech.</li>
-              <li contenteditable="true">Built and managed executive relationships across Media &amp; Entertainment accounts including Disney, FOX, Sony, Hulu—engaging at the executive level to drive renewals, expansions, and net-new opportunities across business units.</li>
-              <li contenteditable="true">Closed a $180M colocation deal for NVIDIA to support their AI, data, and compute infrastructure expansion—a multi-stakeholder enterprise cycle managed from discovery through contract execution.</li>
-              <li contenteditable="true">Won a $150M infrastructure migration contract during the Disney-FOX merger in 2019, navigating procurement, IT, and executive stakeholders across two merging organizations simultaneously.</li>
-              <li contenteditable="true">Inherited a cold Sony account, rebuilt the relationship over six months through consultative engagement, and closed a $600K annual recurring contract.</li>
-              <li contenteditable="true">Acted as peer team lead for a group of 16 AEs, serving as the first point of escalation before issues reached management, and stepping in as interim lead in manager's absence.</li>
+              <li>Closed $700M+ in total contract value over 7 years at HPE, averaging 106% quota attainment across a Fortune 500 portfolio that included Disney, FOX, Sony, Qualcomm, Intel, AMD, McKesson and Roche Genentech.</li>
+              <li>Built and managed executive relationships across Media &amp; Entertainment accounts including Disney, FOX, Sony, Hulu—engaging at the executive level to drive renewals, expansions, and net-new opportunities across business units.</li>
+              <li>Closed a $180M colocation deal for NVIDIA to support their AI, data, and compute infrastructure expansion—a multi-stakeholder enterprise cycle managed from discovery through contract execution.</li>
+              <li>Won a $150M infrastructure migration contract during the Disney-FOX merger in 2019, navigating procurement, IT, and executive stakeholders across two merging organizations simultaneously.</li>
+              <li>Inherited a cold Sony account, rebuilt the relationship over six months through consultative engagement, and closed a $600K annual recurring contract.</li>
+              <li>Acted as peer team lead for a group of 16 AEs, serving as the first point of escalation before issues reached management, and stepping in as interim lead in manager's absence.</li>
             </ul>
           </div>
           <div class="job">
             <div class="job-header" style="margin-bottom:4px;">
-              <span class="job-title" style="margin-bottom:0;" contenteditable="true">Account Manager</span>
-              <span class="job-dates" contenteditable="true">Nov 2018 – Nov 2021</span>
+              <span class="job-title" style="margin-bottom:0;">Account Manager</span>
+              <span class="job-dates">Nov 2018 – Nov 2021</span>
             </div>
             <ul class="job-bullets">
-              <li contenteditable="true">Managed and grew a Fortune 500 portfolio through complex, multi-year sales cycles across data infrastructure, cloud services, and SaaS solutions.</li>
-              <li contenteditable="true">Consistently engaged cross-functional buying committees including finance, procurement, IT, and C-suite to advance and close enterprise deals.</li>
+              <li>Managed and grew a Fortune 500 portfolio through complex, multi-year sales cycles across data infrastructure, cloud services, and SaaS solutions.</li>
+              <li>Consistently engaged cross-functional buying committees including finance, procurement, IT, and C-suite to advance and close enterprise deals.</li>
             </ul>
           </div>
           <div class="job">
             <div class="job-header" style="margin-bottom:4px;">
-              <span class="job-title" style="margin-bottom:0;" contenteditable="true">Sales Associate</span>
-              <span class="job-dates" contenteditable="true">Jul 2018 – Nov 2018</span>
+              <span class="job-title" style="margin-bottom:0;">Sales Associate</span>
+              <span class="job-dates">Jul 2018 – Nov 2018</span>
             </div>
             <ul class="job-bullets">
-              <li contenteditable="true">Promoted to Account Manager in under 6 months, finishing as the top revenue producer on the team.</li>
+              <li>Promoted to Account Manager in under 6 months, finishing as the top revenue producer on the team.</li>
             </ul>
           </div>
         </div>
@@ -424,13 +353,13 @@
         <!-- Intuit -->
         <div class="company-block">
           <div class="job-header" style="margin-bottom:6px;">
-            <span class="job-company" contenteditable="true">Intuit | Plano, TX</span>
-            <span class="job-dates" contenteditable="true">Apr 2017 – Mar 2018</span>
+            <span class="job-company">Intuit | Plano, TX</span>
+            <span class="job-dates">Apr 2017 – Mar 2018</span>
           </div>
           <div class="job">
-            <div class="job-title" contenteditable="true">Sales Associate – Cloud &amp; SaaS Solutions</div>
+            <div class="job-title">Sales Associate – Cloud &amp; SaaS Solutions</div>
             <ul class="job-bullets">
-              <li contenteditable="true">Carried a $2M SaaS quota and finished at 116%, selling cloud software to accounting firms across the mid-market.</li>
+              <li>Carried a $2M SaaS quota and finished at 116%, selling cloud software to accounting firms across the mid-market.</li>
             </ul>
           </div>
         </div>
@@ -438,10 +367,10 @@
         <!-- Thomson Reuters -->
         <div class="company-block">
           <div class="job-header" style="margin-bottom:6px;">
-            <span class="job-company" contenteditable="true">Thomson Reuters | Dallas, TX</span>
-            <span class="job-dates" contenteditable="true">Jun 2016 – Dec 2016</span>
+            <span class="job-company">Thomson Reuters | Dallas, TX</span>
+            <span class="job-dates">Jun 2016 – Dec 2016</span>
           </div>
           <div class="job">
-            <div class="job-title" contenteditable="true">Product Specialist – Enterprise Software</div>
+            <div class="job-title">Product Specialist – Enterprise Software</div>
             <ul class="job-bullets">
-              <li contenteditable="true">Sold enterprise tax software to Big Four and national accounting firms, navigating long procurement cycles with
+              <li>Sold enterprise tax software to Big Four and national accounting firms, navigating long procurement cycles with
