@@ -1,0 +1,447 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Giovanni Longoria — Resume</title>
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@300;400;500;600&display=swap" rel="stylesheet">
+<style>
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+
+  :root {
+    --blue: #367DA2;
+    --dark: #333333;
+    --light: #f5f6f7;
+    --border: #d0dce5;
+    --sidebar-bg: #eef3f7;
+  }
+
+  body {
+    font-family: 'DM Sans', 'Helvetica Neue', sans-serif;
+    background: #e8ecef;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    padding: 30px 20px;
+    min-height: 100vh;
+  }
+
+  .toolbar {
+    width: 860px;
+    max-width: 100%;
+    background: white;
+    border-radius: 8px;
+    padding: 10px 16px;
+    margin-bottom: 14px;
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    box-shadow: 0 2px 8px rgba(0,0,0,0.08);
+    font-size: 13px;
+    color: #555;
+  }
+
+  .toolbar-tip {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    color: #777;
+  }
+
+  .toolbar-tip svg { flex-shrink: 0; }
+
+  .print-btn {
+    margin-left: auto;
+    background: var(--blue);
+    color: white;
+    border: none;
+    border-radius: 5px;
+    padding: 6px 14px;
+    font-size: 13px;
+    font-family: inherit;
+    cursor: pointer;
+    font-weight: 500;
+    letter-spacing: 0.02em;
+  }
+
+  .print-btn:hover { background: #2d6a8a; }
+
+  /* Resume page */
+  .resume {
+    width: 860px;
+    max-width: 100%;
+    background: white;
+    box-shadow: 0 4px 24px rgba(0,0,0,0.12);
+    border-radius: 4px;
+    overflow: hidden;
+  }
+
+  /* ── HEADER ── */
+  .header {
+    display: grid;
+    grid-template-columns: 1fr auto;
+    align-items: start;
+    padding: 20px 32px 16px;
+    border-bottom: 2px solid var(--blue);
+    gap: 24px;
+  }
+
+  .header-left {}
+
+  .name {
+    font-size: 22px;
+    font-weight: 700;
+    color: var(--blue);
+    letter-spacing: 0.01em;
+    line-height: 1.2;
+    margin-bottom: 4px;
+  }
+
+  .location {
+    font-size: 12px;
+    color: var(--blue);
+    font-weight: 400;
+    margin-bottom: 0;
+  }
+
+  .header-right {
+    text-align: right;
+    font-size: 12px;
+    color: var(--dark);
+    line-height: 1.7;
+  }
+
+  .header-right a { color: var(--blue); text-decoration: none; }
+  .header-right a:hover { text-decoration: underline; }
+
+  /* ── BODY: two columns ── */
+  .body {
+    display: grid;
+    grid-template-columns: 200px 1fr;
+  }
+
+  /* ── SIDEBAR ── */
+  .sidebar {
+    background: var(--sidebar-bg);
+    padding: 16px 14px;
+    border-right: 1px solid var(--border);
+  }
+
+  .sidebar-section { margin-bottom: 14px; }
+  .sidebar-section:last-child { margin-bottom: 0; }
+
+  .sidebar-heading {
+    font-size: 11px;
+    font-weight: 600;
+    color: var(--blue);
+    text-transform: uppercase;
+    letter-spacing: 0.08em;
+    margin-bottom: 8px;
+    padding-bottom: 4px;
+    border-bottom: 1px solid var(--border);
+  }
+
+  .sidebar-text {
+    font-size: 11px;
+    color: var(--dark);
+    line-height: 1.5;
+  }
+
+  .sidebar-list {
+    list-style: none;
+    padding: 0;
+  }
+
+  .sidebar-list li {
+    font-size: 11px;
+    color: var(--dark);
+    line-height: 1.5;
+    padding-left: 10px;
+    position: relative;
+  }
+
+  .sidebar-list li::before {
+    content: '•';
+    position: absolute;
+    left: 0;
+    color: var(--blue);
+    font-size: 10px;
+    top: 1px;
+  }
+
+  /* ── MAIN ── */
+  .main {
+    padding: 16px 24px;
+  }
+
+  .section { margin-bottom: 14px; }
+  .section:last-child { margin-bottom: 0; }
+
+  .section-heading {
+    font-size: 11px;
+    font-weight: 600;
+    color: var(--blue);
+    text-transform: uppercase;
+    letter-spacing: 0.08em;
+    margin-bottom: 10px;
+    padding-bottom: 4px;
+    border-bottom: 1px solid var(--border);
+  }
+
+  /* Job entry */
+  .job { margin-bottom: 10px; }
+  .job:last-child { margin-bottom: 0; }
+
+  .job-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: baseline;
+    margin-bottom: 1px;
+  }
+
+  .job-company {
+    font-size: 12px;
+    color: var(--blue);
+    font-weight: 600;
+    letter-spacing: 0.01em;
+  }
+
+  .company-block {
+    padding-top: 10px;
+    margin-top: 10px;
+    border-top: 1px solid var(--border);
+  }
+
+  .company-block:first-child {
+    padding-top: 0;
+    margin-top: 0;
+    border-top: none;
+  }
+
+  .job-dates {
+    font-size: 11px;
+    color: #444;
+    white-space: nowrap;
+    margin-left: 8px;
+  }
+
+  .job-title {
+    font-size: 12.5px;
+    font-weight: 600;
+    color: var(--dark);
+    margin-bottom: 5px;
+  }
+
+  .job-bullets {
+    list-style: none;
+    padding: 0;
+  }
+
+  .job-bullets li {
+    font-size: 11px;
+    color: var(--dark);
+    line-height: 1.45;
+    padding-left: 12px;
+    position: relative;
+    margin-bottom: 2px;
+  }
+
+  .job-bullets li::before {
+    content: '•';
+    position: absolute;
+    left: 0;
+    color: var(--blue);
+    font-size: 10px;
+    top: 1px;
+  }
+
+  /* Contenteditable styling */
+  [contenteditable] {
+    outline: none;
+    border-radius: 2px;
+    transition: background 0.15s;
+  }
+
+  [contenteditable]:hover {
+    background: rgba(54, 125, 162, 0.05);
+  }
+
+  [contenteditable]:focus {
+    background: rgba(54, 125, 162, 0.08);
+    box-shadow: 0 0 0 1px rgba(54, 125, 162, 0.3);
+  }
+
+  /* Print styles */
+  @media print {
+    body { background: white; padding: 0; }
+    .toolbar { display: none; }
+    .resume {
+      box-shadow: none;
+      border-radius: 0;
+      width: 100%;
+    }
+    [contenteditable]:hover,
+    [contenteditable]:focus {
+      background: transparent;
+      box-shadow: none;
+    }
+    @page { margin: 0.5in; size: letter; }
+    /* Suppress browser-generated headers/footers */
+    html { -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+  }
+</style>
+</head>
+<body>
+
+<div class="toolbar">
+  <svg width="16" height="16" viewBox="0 0 16 16" fill="none">
+    <path d="M8 1a7 7 0 100 14A7 7 0 008 1zm0 1a6 6 0 110 12A6 6 0 018 2zm-.5 3v4.25l3.25 1.95.5-.83-2.75-1.65V5h-1z" fill="#367DA2"/>
+  </svg>
+  <span class="toolbar-tip">Click any text to edit directly. Changes are live.</span>
+  <button class="print-btn" onclick="window.print()">⬇ Save / Print</button>
+</div>
+
+<div class="resume">
+
+  <!-- HEADER -->
+  <div class="header">
+    <div class="header-left">
+      <div class="name" contenteditable="true">GIOVANNI LONGORIA</div>
+      <div class="location" contenteditable="true">Dallas, TX</div>
+    </div>
+    <div class="header-right">
+      <div contenteditable="true">214.907.0900</div>
+      <div id="email-container"></div>
+      <script>
+        (function(){
+          var u = 'giovanni.longoria';
+          var d = 'outlook' + '.' + 'com';
+          var a = document.createElement('a');
+          a.href = 'mailto:' + u + '@' + d;
+          a.textContent = u + '@' + d;
+          a.style.color = 'var(--blue)';
+          a.style.textDecoration = 'none';
+          document.getElementById('email-container').appendChild(a);
+        })();
+      </script>
+      <div><a href="https://linkedin.com/in/giovannilongoria" contenteditable="true">linkedin.com/in/giovannilongoria</a></div>
+    </div>
+  </div>
+
+  <!-- BODY -->
+  <div class="body">
+
+    <!-- SIDEBAR -->
+    <div class="sidebar">
+
+      <div class="sidebar-section">
+        <div class="sidebar-heading">Education</div>
+        <div class="sidebar-text" contenteditable="true">University of Texas at<br>San Antonio | BBA Marketing</div>
+      </div>
+
+      <div class="sidebar-section">
+        <div class="sidebar-heading">Languages</div>
+        <ul class="sidebar-list">
+          <li contenteditable="true">Spanish – Fluent</li>
+          <li contenteditable="true">Italian – Conversational</li>
+        </ul>
+      </div>
+
+      <div class="sidebar-section">
+        <div class="sidebar-heading">Core Competencies</div>
+        <ul class="sidebar-list">
+          <li contenteditable="true">Strategic Account Management</li>
+          <li contenteditable="true">Executive Engagement</li>
+          <li contenteditable="true">Net-New Pipeline Development</li>
+          <li contenteditable="true">Account Expansion &amp; Retention</li>
+          <li contenteditable="true">SaaS &amp; Subscription Revenue</li>
+          <li contenteditable="true">Pipeline Management &amp; Salesforce Forecasting</li>
+          <li contenteditable="true">Complex Stakeholder Sales Cycles</li>
+          <li contenteditable="true">Cross-Functional GTM Collaboration</li>
+          <li contenteditable="true">CMEG / Media &amp; Entertainment Accounts</li>
+        </ul>
+      </div>
+
+      <div class="sidebar-section">
+        <div class="sidebar-heading">Recognitions &amp; Awards</div>
+        <ul class="sidebar-list">
+          <li contenteditable="true">SMPS</li>
+          <li contenteditable="true">ALPFA</li>
+          <li contenteditable="true">AMA</li>
+          <li contenteditable="true">President's Club 2021, 2022</li>
+        </ul>
+      </div>
+
+    </div><!-- /sidebar -->
+
+    <!-- MAIN -->
+    <div class="main">
+
+      <div class="section">
+        <div class="section-heading">Experience</div>
+
+        <!-- HPE -->
+        <div class="company-block">
+          <div class="job-header" style="margin-bottom:6px;">
+            <span class="job-company" contenteditable="true">Hewlett Packard Enterprise | Frisco, TX</span>
+            <span class="job-dates" contenteditable="true">Jul 2018 – Nov 2025</span>
+          </div>
+          <div class="job" style="margin-bottom:10px;">
+            <div class="job-header" style="margin-bottom:4px;">
+              <span class="job-title" style="margin-bottom:0;" contenteditable="true">Account Executive II | Team Lead</span>
+              <span class="job-dates" contenteditable="true">Nov 2021 – Nov 2025</span>
+            </div>
+            <ul class="job-bullets">
+              <li contenteditable="true">Closed $700M+ in total contract value over 7 years at HPE, averaging 106% quota attainment across a Fortune 500 portfolio that included Disney, FOX, Sony, Qualcomm, Intel, AMD, McKesson and Roche Genentech.</li>
+              <li contenteditable="true">Built and managed executive relationships across Media &amp; Entertainment accounts including Disney, FOX, Sony, Hulu—engaging at the executive level to drive renewals, expansions, and net-new opportunities across business units.</li>
+              <li contenteditable="true">Closed a $180M colocation deal for NVIDIA to support their AI, data, and compute infrastructure expansion—a multi-stakeholder enterprise cycle managed from discovery through contract execution.</li>
+              <li contenteditable="true">Won a $150M infrastructure migration contract during the Disney-FOX merger in 2019, navigating procurement, IT, and executive stakeholders across two merging organizations simultaneously.</li>
+              <li contenteditable="true">Inherited a cold Sony account, rebuilt the relationship over six months through consultative engagement, and closed a $600K annual recurring contract.</li>
+              <li contenteditable="true">Acted as peer team lead for a group of 16 AEs, serving as the first point of escalation before issues reached management, and stepping in as interim lead in manager's absence.</li>
+            </ul>
+          </div>
+          <div class="job">
+            <div class="job-header" style="margin-bottom:4px;">
+              <span class="job-title" style="margin-bottom:0;" contenteditable="true">Account Manager</span>
+              <span class="job-dates" contenteditable="true">Nov 2018 – Nov 2021</span>
+            </div>
+            <ul class="job-bullets">
+              <li contenteditable="true">Managed and grew a Fortune 500 portfolio through complex, multi-year sales cycles across data infrastructure, cloud services, and SaaS solutions.</li>
+              <li contenteditable="true">Consistently engaged cross-functional buying committees including finance, procurement, IT, and C-suite to advance and close enterprise deals.</li>
+            </ul>
+          </div>
+          <div class="job">
+            <div class="job-header" style="margin-bottom:4px;">
+              <span class="job-title" style="margin-bottom:0;" contenteditable="true">Sales Associate</span>
+              <span class="job-dates" contenteditable="true">Jul 2018 – Nov 2018</span>
+            </div>
+            <ul class="job-bullets">
+              <li contenteditable="true">Promoted to Account Manager in under 6 months, finishing as the top revenue producer on the team.</li>
+            </ul>
+          </div>
+        </div>
+
+        <!-- Intuit -->
+        <div class="company-block">
+          <div class="job-header" style="margin-bottom:6px;">
+            <span class="job-company" contenteditable="true">Intuit | Plano, TX</span>
+            <span class="job-dates" contenteditable="true">Apr 2017 – Mar 2018</span>
+          </div>
+          <div class="job">
+            <div class="job-title" contenteditable="true">Sales Associate – Cloud &amp; SaaS Solutions</div>
+            <ul class="job-bullets">
+              <li contenteditable="true">Carried a $2M SaaS quota and finished at 116%, selling cloud software to accounting firms across the mid-market.</li>
+            </ul>
+          </div>
+        </div>
+
+        <!-- Thomson Reuters -->
+        <div class="company-block">
+          <div class="job-header" style="margin-bottom:6px;">
+            <span class="job-company" contenteditable="true">Thomson Reuters | Dallas, TX</span>
+            <span class="job-dates" contenteditable="true">Jun 2016 – Dec 2016</span>
+          </div>
+          <div class="job">
+            <div class="job-title" contenteditable="true">Product Specialist – Enterprise Software</div>
+            <ul class="job-bullets">
+              <li contenteditable="true">Sold enterprise tax software to Big Four and national accounting firms, navigating long procurement cycles with
